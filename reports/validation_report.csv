@@ -1,0 +1,13 @@
+table,check,status,issues_found,total_rows,issue_rate_pct,details
+dim_customers,null_check[email],FAIL,15,508,2.95,15 missing values in 'email'
+dim_customers,null_check[region],PASS,0,508,0.0,0 missing values in 'region'
+dim_customers,duplicate_check[customer_id],FAIL,8,508,1.57,8 duplicate 'customer_id' values found
+dim_customers,format_consistency[region],FAIL,20,508,3.94,20 'region' values don't match expected formatting/casing
+dim_products,null_check[category],FAIL,5,120,4.17,5 missing values in 'category'
+dim_products,business_rule[unit_price_must_be_positive],FAIL,6,120,5.0,6 rows have non-positive 'unit_price'
+fact_orders,null_check[order_date],FAIL,14,8012,0.17,14 missing values in 'order_date'
+fact_orders,duplicate_check[order_id],FAIL,12,8012,0.15,12 duplicate 'order_id' values found
+fact_orders,business_rule[quantity_must_be_positive],FAIL,10,8012,0.12,10 rows have non-positive 'quantity'
+fact_orders,referential_integrity[customer_id->dim_customers.customer_id],FAIL,25,8012,0.31,25 'fact_orders' rows reference a non-existent 'dim_customers' record
+fact_orders,referential_integrity[product_id->dim_products.product_id],FAIL,18,8012,0.22,18 'fact_orders' rows reference a non-existent 'dim_products' record
+fact_orders,date_range_check[order_date],FAIL,7,8012,0.09,7 'order_date' values fall outside expected range (2023-01-01 - 2024-12-31)

@@ -1,0 +1,117 @@
+{
+  "run_timestamp": "2026-08-16T23:26:16",
+  "total_checks_run": 12,
+  "checks_passed": 1,
+  "checks_failed": 11,
+  "overall_data_accuracy_pct": 99.72,
+  "checks": [
+    {
+      "table": "dim_customers",
+      "check": "null_check[email]",
+      "status": "FAIL",
+      "issues_found": 15,
+      "total_rows": 508,
+      "issue_rate_pct": 2.95,
+      "details": "15 missing values in 'email'"
+    },
+    {
+      "table": "dim_customers",
+      "check": "null_check[region]",
+      "status": "PASS",
+      "issues_found": 0,
+      "total_rows": 508,
+      "issue_rate_pct": 0.0,
+      "details": "0 missing values in 'region'"
+    },
+    {
+      "table": "dim_customers",
+      "check": "duplicate_check[customer_id]",
+      "status": "FAIL",
+      "issues_found": 8,
+      "total_rows": 508,
+      "issue_rate_pct": 1.57,
+      "details": "8 duplicate 'customer_id' values found"
+    },
+    {
+      "table": "dim_customers",
+      "check": "format_consistency[region]",
+      "status": "FAIL",
+      "issues_found": 20,
+      "total_rows": 508,
+      "issue_rate_pct": 3.94,
+      "details": "20 'region' values don't match expected formatting/casing"
+    },
+    {
+      "table": "dim_products",
+      "check": "null_check[category]",
+      "status": "FAIL",
+      "issues_found": 5,
+      "total_rows": 120,
+      "issue_rate_pct": 4.17,
+      "details": "5 missing values in 'category'"
+    },
+    {
+      "table": "dim_products",
+      "check": "business_rule[unit_price_must_be_positive]",
+      "status": "FAIL",
+      "issues_found": 6,
+      "total_rows": 120,
+      "issue_rate_pct": 5.0,
+      "details": "6 rows have non-positive 'unit_price'"
+    },
+    {
+      "table": "fact_orders",
+      "check": "null_check[order_date]",
+      "status": "FAIL",
+      "issues_found": 14,
+      "total_rows": 8012,
+      "issue_rate_pct": 0.17,
+      "details": "14 missing values in 'order_date'"
+    },
+    {
+      "table": "fact_orders",
+      "check": "duplicate_check[order_id]",
+      "status": "FAIL",
+      "issues_found": 12,
+      "total_rows": 8012,
+      "issue_rate_pct": 0.15,
+      "details": "12 duplicate 'order_id' values found"
+    },
+    {
+      "table": "fact_orders",
+      "check": "business_rule[quantity_must_be_positive]",
+      "status": "FAIL",
+      "issues_found": 10,
+      "total_rows": 8012,
+      "issue_rate_pct": 0.12,
+      "details": "10 rows have non-positive 'quantity'"
+    },
+    {
+      "table": "fact_orders",
+      "check": "referential_integrity[customer_id->dim_customers.customer_id]",
+      "status": "FAIL",
+      "issues_found": 25,
+      "total_rows": 8012,
+      "issue_rate_pct": 0.31,
+      "details": "25 'fact_orders' rows reference a non-existent 'dim_customers' record"
+    },
+    {
+      "table": "fact_orders",
+      "check": "referential_integrity[product_id->dim_products.product_id]",
+      "status": "FAIL",
+      "issues_found": 18,
+      "total_rows": 8012,
+      "issue_rate_pct": 0.22,
+      "details": "18 'fact_orders' rows reference a non-existent 'dim_products' record"
+    },
+    {
+      "table": "fact_orders",
+      "check": "date_range_check[order_date]",
+      "status": "FAIL",
+      "issues_found": 7,
+      "total_rows": 8012,
+      "issue_rate_pct": 0.09,
+      "details": "7 'order_date' values fall outside expected range (2023-01-01 - 2024-12-31)"
+    }
+  ]
+}
